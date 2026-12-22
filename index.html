@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0e1218">
+  <title>Post so beautiful // Binary Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Montserrat:wght@200;300;400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Reusable inline SVG sunflower botanical sprite -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <g id="sunflower-blossom" viewBox="0 0 64 64">
+        <!-- Soft sage leaves -->
+        <path d="M32 32 C18 22, 10 26, 6 36 C16 39, 24 38, 32 32 Z" fill="#4f7d3a"/>
+        <path d="M32 32 C42 44, 54 42, 58 32 C48 28, 40 28, 32 32 Z" fill="#5d8e44"/>
+        <!-- Outer amber petals -->
+        <g fill="#f0a500">
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(0 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(30 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(60 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(90 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(120 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(150 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(180 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(210 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(240 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(270 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(300 32 32)"/>
+          <ellipse cx="32" cy="12" rx="4.5" ry="11" transform="rotate(330 32 32)"/>
+        </g>
+        <!-- Inner sunlit yellow petals -->
+        <g fill="#ffd23f">
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(15 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(45 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(75 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(105 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(135 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(165 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(195 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(225 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(255 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(285 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(315 32 32)"/>
+          <ellipse cx="32" cy="14" rx="3.5" ry="9" transform="rotate(345 32 32)"/>
+        </g>
+        <!-- Dark seed center -->
+        <circle cx="32" cy="32" r="9.5" fill="#4a2b11"/>
+        <circle cx="32" cy="32" r="7.5" fill="#5e3717"/>
+        <g fill="#8c5828">
+          <circle cx="29" cy="29" r="1"/>
+          <circle cx="34" cy="29" r="1"/>
+          <circle cx="32" cy="32" r="1.1"/>
+          <circle cx="29" cy="34" r="1"/>
+          <circle cx="35" cy="34" r="1"/>
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Futuristic Starfield Countdown Gate -->
+  <section id="lock-gate" class="lock-gate" aria-labelledby="gate-heading">
+    <canvas id="star-canvas" class="star-canvas" aria-hidden="true"></canvas>
+
+    <div class="gate-content">
+      <p id="gate-heading" class="gate-kicker">REVEAL UNLOCKS IN</p>
+
+      <div id="countdown-grid" class="countdown-grid" aria-live="off">
+        <div class="time-unit">
+          <span id="cd-days" class="time-value">00</span>
+          <span class="time-label">DAYS</span>
+        </div>
+        <div class="time-unit">
+          <span id="cd-hours" class="time-value">00</span>
+          <span class="time-label">HOURS</span>
+        </div>
+        <div class="time-unit">
+          <span id="cd-minutes" class="time-value">00</span>
+          <span class="time-label">MINUTES</span>
+        </div>
+        <div class="time-unit time-unit-sec">
+          <span id="cd-seconds" class="time-value">00</span>
+          <span class="time-label">SECONDS</span>
+        </div>
+      </div>
+
+      <p id="gate-sub" class="gate-sub">
+        Hold tight — waiting for the 11:00 PM exam protocol to clear before showing what I made for you.
+      </p>
+
+      <p id="gate-mad-msg" class="gate-mad-msg" aria-live="polite" hidden>
+        Fair. Unlocking peace offering anyway...
+      </p>
+
+      <div id="gate-actions" class="gate-actions">
+        <button id="btn-finished-early" type="button" class="glass-pill">
+          I finished early
+        </button>
+        <button id="btn-still-mad" type="button" class="quiet-link">
+          I'm still mad at you
+        </button>
+      </div>
+
+      <div id="gate-cleared-actions" class="gate-actions" hidden>
+        <button id="btn-open-reveal" type="button" class="glass-pill">
+          Open reveal
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen 16:9 Binary Story Scroller -->
+  <main id="slides-scroller" class="scroller" inert aria-label="Binary portrait gallery">
+    <!-- Slide 1: picture-binary.png on RIGHT | Caption + Sunflower Frame LEFT TOP -->
+    <section class="slide slide-right is-visible" data-slide="0" data-side="right">
+      <canvas class="bg-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="portrait-slot portrait-slot-right">
+        <img
+          id="img-slide-0"
+          class="binary-media"
+          src="picture-binary.png"
+          alt="Binary portrait 1"
+          width="738"
+          height="690"
+          fetchpriority="high"
+        >
+      </div>
+      <header class="slide-caption caption-left-top">
+        <h1 class="binary-title">Post so beautiful, had to make a binary art out of it...</h1>
+        <figure class="sunflower-frame tilt-left">
+          <div class="frame-photo-wrap">
+            <img src="photo.jpg" alt="Original photo 1" class="frame-photo" loading="eager">
+          </div>
+          <svg class="sf-corner sf-tr" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+          <svg class="sf-corner sf-bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+        </figure>
+      </header>
+      <div id="scroll-cue" class="scroll-cue" aria-hidden="true">scroll ↓</div>
+    </section>
+
+    <!-- Slide 2: pic2.jpeg (binary) on LEFT | Caption + Sunflower Frame RIGHT TOP -->
+    <section class="slide slide-left" data-slide="1" data-side="left" data-src="pic2.jpeg">
+      <canvas class="bg-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="portrait-slot portrait-slot-left">
+        <canvas class="binary-media portrait-binary-canvas" aria-label="Binary portrait in favorite saree"></canvas>
+      </div>
+      <header class="slide-caption caption-right-top">
+        <h2 class="binary-title">Had to put the picture of you in your Fav Saree</h2>
+        <figure class="sunflower-frame tilt-right">
+          <div class="frame-photo-wrap">
+            <img src="pic2.jpeg" alt="Original photo in favorite saree" class="frame-photo" loading="lazy">
+          </div>
+          <svg class="sf-corner sf-tl" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+          <svg class="sf-corner sf-br" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+        </figure>
+      </header>
+    </section>
+
+    <!-- Slide 3: pic3.jpeg (binary) on RIGHT | Caption + Sunflower Frame LEFT TOP -->
+    <section class="slide slide-right" data-slide="2" data-side="right" data-src="pic3.jpeg">
+      <canvas class="bg-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="portrait-slot portrait-slot-right">
+        <canvas class="binary-media portrait-binary-canvas" aria-label="Binary portrait in purple saree"></canvas>
+      </div>
+      <header class="slide-caption caption-left-top">
+        <h2 class="binary-title">But Damn You in purple saree 😭</h2>
+        <figure class="sunflower-frame tilt-left">
+          <div class="frame-photo-wrap">
+            <img src="pic3.jpeg" alt="Original photo in purple saree" class="frame-photo" loading="lazy">
+          </div>
+          <svg class="sf-corner sf-tr" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+          <svg class="sf-corner sf-bl" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+        </figure>
+      </header>
+    </section>
+
+    <!-- Slide 4: pic4.jpeg (binary) on LEFT | Caption + Sunflower Frame RIGHT TOP -->
+    <section class="slide slide-left" data-slide="3" data-side="left" data-src="pic4.jpeg">
+      <canvas class="bg-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="portrait-slot portrait-slot-left">
+        <canvas class="binary-media portrait-binary-canvas" aria-label="Binary portrait favorite photo"></canvas>
+      </div>
+      <header class="slide-caption caption-right-top">
+        <h2 class="binary-title">Can't forget my Fav🫠</h2>
+        <figure class="sunflower-frame tilt-right">
+          <div class="frame-photo-wrap">
+            <img src="pic4.jpeg" alt="Original favorite photo" class="frame-photo" loading="lazy">
+          </div>
+          <svg class="sf-corner sf-tl" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+          <svg class="sf-corner sf-br" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+        </figure>
+      </header>
+    </section>
+
+    <!-- Slide 5: Finale Sunflower Photo -->
+    <section class="slide slide-finale" data-slide="4" data-side="center" data-finale="true">
+      <canvas class="bg-matrix-canvas" aria-hidden="true"></canvas>
+      <div class="finale-center">
+        <figure class="sunflower-frame sunflower-finale-frame">
+          <div class="frame-photo-wrap frame-photo-tall">
+            <img
+              src="sunflower.jpg"
+              alt="A sunflower for the most beautiful one"
+              class="frame-photo"
+              width="864"
+              height="1152"
+              loading="lazy"
+            >
+          </div>
+          <svg class="sf-corner sf-tl" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+          <svg class="sf-corner sf-br" viewBox="0 0 64 64" aria-hidden="true"><use href="#sunflower-blossom"/></svg>
+        </figure>
+      </div>
+    </section>
+
+    <div id="file-notice" class="file-notice" hidden>
+      <p class="file-notice-title">HTTP server required for pixel sampling</p>
+      <p class="file-notice-body">
+        Run <code>python -m http.server 8000</code> and open <code>http://localhost:8000</code>.
+      </p>
+    </div>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
